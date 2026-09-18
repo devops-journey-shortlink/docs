@@ -19,6 +19,49 @@ services:
       start_period: 5s
     ports:
       - "5432:5432"
+
+  link-api:
+    build: ../link-api
+    image: chauphuoctho/link-api:${LINK_API_TAG}
+    networks: [app-net]
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-fsS",
+          "http://localhost:8080/actuator/health/readiness",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
+    ports:
+      - "8080:8080"
+
+  link-web:
+    build: ../link-web
+    image: chauphuoctho/link-web:${LINK_WEB_TAG}
+    networks: [app-net]
+    env_file:
+      - .env
+    depends_on:
+      link-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    ports:
+      - "3000:8080"
+
 volumes:
   pgdata:
 networks:
