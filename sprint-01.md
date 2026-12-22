@@ -104,6 +104,18 @@ Listed here so the boundary is explicit rather than forgotten:
 - The 90-day retention job and its advisory lock.
 - Everything in `link-web`, including CORS and the runtime config injection.
 
+### Outcome (added 2026-12-22)
+
+The list above was **not** deferred in practice. `link-api` commit `13ae060` ("Day 12 — T-03 ... plus the
+application code from Sprint 1") already contains the manage-token flow, `GET /links/{id}`,
+`GET /links/{id}/stats`, `DELETE /links/{id}`, the `expiresAt` write path with 422 `EXPIRES_IN_PAST`, and
+the retention job with its advisory lock, together with the integration tests for them. `link-web` was
+built separately in the `link-web` repository.
+
+Consequence: there is no `sprint-02.md`, so nothing tracks this work, and the acceptance criteria it
+covers (DOP-001 AC-2, AC-3, AC-6 and AC-8 to AC-12) stay ACTIVE until `mvn verify` runs those integration tests in CI
+(Days 23-24). Sprint 2 therefore starts from "prove it", not "build it".
+
 ---
 
 ## Definition of Done
